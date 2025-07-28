@@ -236,7 +236,7 @@ async def visualize_amplitudes(qubit_id: str):
         return {
             "qubit_id": qubit_id,
             "image": f"data:image/png;base64,{image_base64}",
-            "state": [complex(state[0]), complex(state[1])]
+            "state": [float(state[0].real), float(state[0].imag), float(state[1].real), float(state[1].imag)]
         }
     except Exception as e:
         raise HTTPException(status_code=404, detail=str(e))
