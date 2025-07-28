@@ -189,7 +189,7 @@ async def measure_qubit(qubit_id: str):
         return {
             "qubit_id": qubit_id,
             "measurement_result": result,
-            "collapsed_state": [complex(new_state[0]), complex(new_state[1])],
+            "collapsed_state": [float(new_state[0].real), float(new_state[0].imag), float(new_state[1].real), float(new_state[1].imag)],
             "message": f"Qubit {qubit_id} measured: {result}"
         }
     except Exception as e:
