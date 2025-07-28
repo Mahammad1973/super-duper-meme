@@ -57,12 +57,12 @@ class QuantumAlgorithms:
         
         return {
             "algorithm": "Grover's Algorithm",
-            "database_size": database_size,
-            "target_item": target_item,
-            "optimal_iterations": optimal_iterations,
+            "database_size": int(database_size),
+            "target_item": int(target_item),
+            "optimal_iterations": int(optimal_iterations),
             "measured_states": measured_states,
             "probabilities": probabilities,
-            "success_probability": self._calculate_grover_success_probability(database_size, optimal_iterations, target_item)
+            "success_probability": float(self._calculate_grover_success_probability(database_size, optimal_iterations, target_item))
         }
     
     def _grover_oracle(self, qubits, target_item):
