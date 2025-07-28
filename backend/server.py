@@ -168,7 +168,7 @@ async def get_all_qubits():
         qubits_data = {}
         for qubit_id, state in quantum_circuit.qubits.items():
             qubits_data[qubit_id] = {
-                "state": [complex(state[0]), complex(state[1])],
+                "state": [float(state[0].real), float(state[0].imag), float(state[1].real), float(state[1].imag)],
                 "probabilities": [abs(state[0])**2, abs(state[1])**2]
             }
         
