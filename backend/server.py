@@ -106,7 +106,7 @@ async def add_qubit(request: QuantumStateCreate):
         return {
             "success": True,
             "qubit_id": request.qubit_id,
-            "state": [complex(state[0]), complex(state[1])],
+            "state": [float(state[0].real), float(state[0].imag), float(state[1].real), float(state[1].imag)],
             "message": f"Qubit {request.qubit_id} added successfully"
         }
     except Exception as e:
