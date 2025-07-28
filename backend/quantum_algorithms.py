@@ -178,11 +178,11 @@ class QuantumAlgorithms:
         
         return {
             "algorithm": "Shor's Algorithm (Demo)",
-            "N": N,
-            "a": a,
-            "period": period,
+            "N": int(N),
+            "a": int(a),
+            "period": int(period),
             "steps": steps,
-            "factors": factors,
+            "factors": [int(f) for f in factors] if factors else [],
             "success": len(factors) > 0
         }
     
