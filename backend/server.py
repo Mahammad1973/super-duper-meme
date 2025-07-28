@@ -188,7 +188,7 @@ async def measure_qubit(qubit_id: str):
         
         return {
             "qubit_id": qubit_id,
-            "measurement_result": result,
+            "measurement_result": int(result),
             "collapsed_state": [float(new_state[0].real), float(new_state[0].imag), float(new_state[1].real), float(new_state[1].imag)],
             "message": f"Qubit {qubit_id} measured: {result}"
         }
