@@ -50,10 +50,10 @@ class QuantumAlgorithms:
         
         for qubit_id in qubits:
             state = self.circuit.get_state(qubit_id)
-            prob_0 = abs(state[0])**2
-            prob_1 = abs(state[1])**2
+            prob_0 = float(abs(state[0])**2)
+            prob_1 = float(abs(state[1])**2)
             probabilities.append([prob_0, prob_1])
-            measured_states.append(state)
+            measured_states.append([float(state[0].real), float(state[0].imag), float(state[1].real), float(state[1].imag)])
         
         return {
             "algorithm": "Grover's Algorithm",
