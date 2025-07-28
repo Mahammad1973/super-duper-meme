@@ -305,7 +305,7 @@ async def save_circuit(request: QuantumCircuitCreate):
             "timestamp": datetime.utcnow().isoformat()
         }
         
-        await db.quantum_circuits.insert_one(circuit_state.dict())
+        await db.quantum_circuits.insert_one(circuit_state)
         
         return {
             "success": True,
