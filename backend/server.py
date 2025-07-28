@@ -297,11 +297,13 @@ async def save_circuit(request: QuantumCircuitCreate):
         for qubit_id, state in quantum_circuit.qubits.items():
             qubits_serializable[qubit_id] = [float(state[0].real), float(state[0].imag), float(state[1].real), float(state[1].imag)]
         
-        circuit_state = QuantumCircuitState(
-            circuit_id=request.circuit_id,
-            qubits=qubits_serializable,
-            operations=[],  # Would track operations in a full implementation
-        )
+        circuit_state = {
+            "id": str(uuid.uuid4()),
+            "circuit_id": request.circuit_id,
+            "qubits": qubits_serializable,
+            "operations": [],  # Would track operations in a full implementation
+            "timestamp": datetime.utcnow().isoformat()
+        }
         
         await db.quantum_circuits.insert_one(circuit_state.dict())
         
