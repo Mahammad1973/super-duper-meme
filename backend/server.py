@@ -142,7 +142,7 @@ async def apply_rotation(request: QuantumRotation):
             "axis": request.axis,
             "angle": request.angle,
             "qubit_id": request.qubit_id,
-            "new_state": [complex(state[0]), complex(state[1])],
+            "new_state": [float(state[0].real), float(state[0].imag), float(state[1].real), float(state[1].imag)],
             "message": f"Rotation around {request.axis}-axis applied to qubit {request.qubit_id}"
         }
     except Exception as e:
