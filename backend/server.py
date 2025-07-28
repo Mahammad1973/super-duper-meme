@@ -295,7 +295,7 @@ async def save_circuit(request: QuantumCircuitCreate):
         # Convert complex numbers to serializable format
         qubits_serializable = {}
         for qubit_id, state in quantum_circuit.qubits.items():
-            qubits_serializable[qubit_id] = [complex(state[0]), complex(state[1])]
+            qubits_serializable[qubit_id] = [float(state[0].real), float(state[0].imag), float(state[1].real), float(state[1].imag)]
         
         circuit_state = QuantumCircuitState(
             circuit_id=request.circuit_id,
