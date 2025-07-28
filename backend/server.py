@@ -155,7 +155,7 @@ async def get_qubit_state(qubit_id: str):
         state = quantum_circuit.get_state(qubit_id)
         return {
             "qubit_id": qubit_id,
-            "state": [complex(state[0]), complex(state[1])],
+            "state": [float(state[0].real), float(state[0].imag), float(state[1].real), float(state[1].imag)],
             "probabilities": [abs(state[0])**2, abs(state[1])**2]
         }
     except Exception as e:
