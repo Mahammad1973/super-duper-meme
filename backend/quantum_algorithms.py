@@ -241,9 +241,9 @@ class QuantumAlgorithms:
         
         return {
             "algorithm": "Deutsch-Jozsa Algorithm",
-            "n_qubits": n_qubits,
-            "function_type": function_type,
-            "measurements": measurements,
+            "n_qubits": int(n_qubits),
+            "function_type": str(function_type),
+            "measurements": [int(m) for m in measurements],
             "result": "constant" if all_zero else "balanced",
             "correct": (function_type == "constant" and all_zero) or (function_type == "balanced" and not all_zero)
         }
