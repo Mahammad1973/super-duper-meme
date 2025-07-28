@@ -124,7 +124,7 @@ async def apply_gate(request: QuantumGateApply):
             "gate": request.gate,
             "qubit_id": request.qubit_id,
             "control_qubit_id": request.control_qubit_id,
-            "new_state": [complex(state[0]), complex(state[1])],
+            "new_state": [float(state[0].real), float(state[0].imag), float(state[1].real), float(state[1].imag)],
             "message": f"Gate {request.gate} applied to qubit {request.qubit_id}"
         }
     except Exception as e:
